@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Shayari World</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1025, #4b2142);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .login-box {
+            width: 320px;
+            padding: 35px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #ffd6e7;
+            margin-bottom: 8px;
+        }
+
+        p {
+            color: #e7d5e2;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #e7a3c4;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffd6e7;
+        }
+
+        a {
+            color: #ffd6e7;
+        }
+
+        .message {
+            color: #ffd6e7;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Shayari World ❤️</h1>
+    <p>Welcome Back!</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="/login/">
+        {% csrf_token %}
+
+        <input type="email" name="email"
+               placeholder="Enter Email" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?
+        <a href="/register/">Register</a>
+    </p>
+</div>
+
+</body>
+</html>

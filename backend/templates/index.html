@@ -1,0 +1,519 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashii | My Little World of Shayari</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .shayari-container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto 70px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .shayari-card {
+            min-width: 0;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-wrap: anywhere;
+        }
+
+        .shayari-text {
+            white-space: pre-line;
+            line-height: 1.9;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .comment-box {
+            margin-top: 12px;
+        }
+
+        @media(max-width: 900px) {
+            .shayari-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .shayari-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h2>🌙 Yashii</h2>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#love">Love</a>
+        <a href="#sad">Sad</a>
+        <a href="#friendship">Friendship</a>
+        <a href="#alone">Alone</a>
+        <a href="#life">Life</a>
+        <a href="/login/">Login</a>
+        <a href="/register/">Register</a>
+    </nav>
+</header>
+
+<!-- WELCOME -->
+<section class="welcome">
+    <h1>Welcome to My Little World of Shayari ✨</h1>
+    <p>Where every feeling finds its words... 🥀</p>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+    <input type="text" id="searchInput"
+           placeholder="Search your favourite shayari..."
+           onkeyup="searchShayari()">
+</section>
+
+<!-- SHAYARI CARDS -->
+<div class="shayari-container" id="shayariContainer">
+
+    <!-- 1 -->
+    <div class="shayari-card" id="love">
+        <h3>🌹 Love Shayari</h3>
+        <p class="shayari-text">एक तुम्हे माँगने के बाद,
+सब तुम्हारे लिए ही तो माँगना है..!! 🌹🦋</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="shayari-card">
+        <h3>🥀 Sad Shayari</h3>
+        <p class="shayari-text">Khamoshi meri bahut kuch keh jaati hai,
+Aankhon ki nami har raaz bata jaati hai,
+Jise hum apna samajh baithe the,
+Uski yaad aaj bhi rulati hai. 💔</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="shayari-card">
+        <h3>💖 Beautiful Shayari</h3>
+        <p class="shayari-text">Apni nigaho se na dekh khudko tu, 👀
+Hira bhi tuze pathar lagega, 🪨
+Sab kahte hai chand ka tukda hai tu, 🌔
+Meri nigaho se dekh khudko,
+Chand bhi tera tukda lagega 💖</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="shayari-card">
+        <h3>❤️‍🩹 Love Shayari</h3>
+        <p class="shayari-text">नींद चुराने वाले पूछते हैं हमसे सोते क्यों नहीं,
+🥺 इतनी ही फिक्र है तो फिर हमारे होते क्यों नहीं ...!! ❤️‍🩹</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="shayari-card">
+        <h3>🖤 Alone Shayari</h3>
+        <p class="shayari-text">हमने खामोशी को भी एक अंदाज़ बना रखा है,
+हर दर्द को दिल में छुपा रखा है।
+लोग समझते हैं कि हमें कोई फर्क नहीं पड़ता,
+हमने बस खुद को समझाना सीख रखा है।
+कुछ रिश्ते मुकम्मल नहीं होते,
+फिर भी उनकी यादों को दिल में सजा रखा है। 🖤</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="shayari-card" id="friendship">
+        <h3>🫶 Friendship Shayari</h3>
+        <p class="shayari-text">Dost woh nahi jo har waqt saath ho,
+Dost woh hai jo dil ke paas ho,
+Duniya chahe kitni bhi badal jaaye,
+Dosti mein hamesha wahi ehsaas ho. 🫶</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="shayari-card" id="alone">
+        <h3>🌙 Alone Shayari</h3>
+        <p class="shayari-text">Kabhi kabhi tanha rehna bhi zaroori hai,
+Khud se milna bhi zaroori hai,
+Har kisi ko apna samajhna,
+Ye aadat badalna bhi zaroori hai. 🌙</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="shayari-card" id="life">
+        <h3>🌸 Life Shayari</h3>
+        <p class="shayari-text">Zindagi har roz ek naya sabaq sikhati hai,
+Kabhi hasati hai, kabhi rulati hai,
+Jo haar kar bhi muskurana seekh jaaye,
+Zindagi usi ko jeena sikhati hai. ✨</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="shayari-card">
+        <h3>💘 Love Shayari</h3>
+        <p class="shayari-text">मेरी निगाहों में एक ख्वाब आवारा है,
+चांद भी देखूं तो चेहरा तुम्हारा है।
+इतनी जो लिखी हैं शायरियां तुम पर,
+अब कलम भी पूछती है क्या वो शख्स तुम्हारा है...!! 💘</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="shayari-card">
+        <h3>💘 Ishq Shayari</h3>
+        <p class="shayari-text">Ek muddat se aapke naam pe hu,
+Jaise zinda hi tere naam pe hu.
+Ishq ka aakhri mukam hai maut,
+Aur me aakhri mukam pe hu...!! 💘</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="shayari-card">
+        <h3>🥀 One Sided Love</h3>
+        <p class="shayari-text">Ek tarfa mohobbat
+Ke kisse hame na sunao,
+Maine uske baad khudse
+Bhi mohobbat nhi ki.... 🫠🫠</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="shayari-card">
+        <h3>🖤 Life Shayari</h3>
+        <p class="shayari-text">ख़ामोशी को मेरी कमज़ोरी समझने की भूल मत करना,
+मैंने हर बात पर जवाब देना छोड़ दिया है।
+कुछ रिश्तों को वक्त के हवाले कर दिया,
+कुछ ख्वाबों को अपनी मेहनत के नाम कर दिया।
+अब शिकायतों से कोई वास्ता नहीं रहा,
+जो अपना था, उसे दिल में रखा,
+और जो नहीं था, उसे जाने दिया। 🖤</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="shayari-card">
+        <h3>✨ Motivation Shayari</h3>
+        <p class="shayari-text">मेरी कहानी का हर पन्ना आसान नहीं होगा,
+हर ख्वाब पूरा हो, ये ज़रूरी नहीं होगा।
+मगर जो ठान लिया है उसे अधूरा नहीं छोड़ेंगे,
+हालात चाहे जैसे हों, खुद से रिश्ता नहीं तोड़ेंगे।
+मंज़िल मिले या रास्तों में नया मोड़ आ जाए,
+हमारी कोशिशों का किस्सा एक दिन ज़रूर याद आए। ✨</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="shayari-card">
+        <h3>♥️ Love Shayari</h3>
+        <p class="shayari-text">अलग ही मासूमियत थी उसकी हर अदा में,
+मेरा अनकहा भी सुन लिया करती थी...
+लफ़्ज़ों को छोड़िए जनाब वो मेरी हर,
+तमन्ना नज़रें मिलते ही समझ लिया करती थी...♥️</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="shayari-card">
+        <h3>🥀 Alone Shayari</h3>
+        <p class="shayari-text">खामोशी को मेरी कमजोरी समझने वालों,
+कभी मेरे सब्र की गहराई भी देखना।
+मैंने हर दर्द को शब्दों में नहीं ढाला,
+कुछ एहसासों को बस दिल में संभाला।
+हर मुस्कान के पीछे कहानी नहीं दिखती,
+हर शांत चेहरे पर परेशानी नहीं दिखती।
+हमने भी कई ख्वाब अधूरे छोड़े हैं,
+बस दुनिया के सामने कभी रोए नहीं हैं। 🥀</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="shayari-card">
+        <h3>🖤 Emotional Shayari</h3>
+        <p class="shayari-text">बहुत कुछ लिख लिख कर मिटाया है मैंने
+ठीक ना होने पर भी अपना हाल.... ठीक बताया है मैंने...
+बात बात पर अपने दिल को बहलाया है मैंने
+अपनी सोच में ही खोकर ना जाने कितनी रातों को जाग जाग कर बिताया है मैंने...
+कोई समझेगा नहीं ये हाल मेरा
+बस इसी फ़िक्र में सबसे सब कुछ छुपाया है मैंने...!!</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="shayari-card">
+        <h3>🌙 Feelings Shayari</h3>
+        <p class="shayari-text">लफ़्ज़ों की भी अपनी एक हद होती है,
+हर बात ज़ुबान से कही नहीं जाती।
+कुछ एहसास दिल में ही रह जाते हैं,
+हर कहानी दुनिया को बताई नहीं जाती।
+वक़्त बदलता है, लोग भी बदल जाते हैं,
+मगर कुछ यादें कभी पुरानी नहीं होतीं।
+हम मुस्कुराकर सब कुछ सह लेते हैं,
+हर उदासी चेहरे पर दिखाई नहीं जाती। 🖤</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="shayari-card">
+        <h3>🥀 Sad Shayari</h3>
+        <p class="shayari-text">कुछ एहसास लफ़्ज़ों में बयां नहीं होते,
+कुछ अपने होकर भी अपने नहीं होते। 🥀
+वक़्त सिखा देता है हर रिश्ते की हक़ीक़त,
+वरना लोग इतने आसानी से बेगाने नहीं होते।
+हमने भी कई ख़्वाब सजाए थे किसी के लिए,
+मगर हर ख़्वाब मुकम्मल हो, ये ज़रूरी नहीं होते। 🖤</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="shayari-card">
+        <h3>🥀 Memories Shayari</h3>
+        <p class="shayari-text">किसी की याद को दिल से मिटाया नहीं करते,
+जो अपने हों उन्हें यूँ भुलाया नहीं करते।
+वक़्त बदल जाए तो बदल जाएँ रास्ते,
+हर मोड़ पर पुराने रिश्ते आज़माया नहीं करते।
+कुछ लोग दूर होकर भी करीब रहते हैं,
+हर एहसास को लफ़्ज़ों में बताया नहीं करते। 🥀</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="shayari-card">
+        <h3>🖤 Life Shayari</h3>
+        <p class="shayari-text">कुछ ख्वाब आँखों में रखकर हम चुपचाप चलते रहे,
+लोग हमारी खामोशी को हमारी हार समझते रहे।
+किसे बताएं कि कितनी कहानियाँ दिल में छुपी हैं,
+हम मुस्कुराते रहे और रातें सवाल करती रहीं।
+मंज़िल की चाह में बहुत कुछ पीछे छूट गया,
+पर खुद को ढूँढने का सफ़र अभी बाकी रह गया। 🖤</p>
+        <div class="actions">
+            <button onclick="likeShayari(this)">❤️ Like</button>
+            <button onclick="saveShayari(this)">♡ Save</button>
+            <button onclick="showComment(this)">💬 Comment</button>
+        </div>
+        <div class="comment-box" style="display:none;">
+            <input type="text" placeholder="Write your comment...">
+            <button onclick="postComment(this)">Post</button>
+        </div>
+        <div class="comments"></div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <h3>🌙 Yashii | My Little World of Shayari</h3>
+    <p>Made with ❤️ and feelings.</p>
+    <p>© 2026 Shayari World. All Rights Reserved.</p>
+</footer>
+
+<script src="{% static 'script.js' %}"></script>
+
+<script>
+function searchShayari() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const cards = document.querySelectorAll(".shayari-card");
+
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? "" : "flex";
+    });
+}
+</script>
+
+</body>
+</html>

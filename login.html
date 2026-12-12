@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yashii | Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dreamy-login">
+
+    <div class="dreamy-stars">
+        ✦　⋆　✧　☾　✦
+    </div>
+
+    <div class="login-card">
+
+        <div class="moon-icon">☾</div>
+
+        <h1>Yashii <span>♡</span></h1>
+
+        <p class="tagline">
+            My Little World of Shayari
+        </p>
+
+        <h2>Welcome Back ✨</h2>
+
+        <p class="description">
+            Every heart has a story to tell...
+        </p>
+
+        <form onsubmit="loginUser(event)">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit">
+                Login to My World ♡
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+        <a href="index.html" class="back-home">
+            ← Back to Home
+        </a>
+
+        <div class="bottom-decoration">
+            ♡　✧　🦋　✧　♡
+        </div>
+
+    </div>
+
+    <script>
+        function loginUser(event) {
+
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            if (email.trim() === "" || password.trim() === "") {
+                alert("Please enter email and password!");
+                return;
+            }
+
+            alert("Welcome Back to Yashii ❤️");
+
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

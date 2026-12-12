@@ -1,0 +1,530 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: #f9eaf0;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(132, 72, 111, .18), transparent 40%),
+        radial-gradient(ellipse at 85% 60%, rgba(116, 76, 125, .15), transparent 40%),
+        linear-gradient(135deg, #100d18, #211522, #120e19);
+}
+
+/* HEADER */
+
+.header, .main-header {
+    text-align: center;
+    padding: 28px 15px;
+    background: rgba(18, 13, 25, .92);
+    border-bottom: 1px solid rgba(213, 166, 173, .35);
+    box-shadow: 0 8px 35px rgba(0,0,0,.35);
+}
+
+.header h1, .logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 65px;
+    color: #e7b9c6;
+    text-shadow: 0 0 22px rgba(225, 165, 190, .35);
+}
+
+.header h1 span {
+    color: #d9a7ad;
+}
+
+.header p, .main-header p {
+    color: #cdaebd;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+/* NAVIGATION */
+
+.header nav, .navbar {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header nav a, .navbar a {
+    text-decoration: none;
+    color: #f2dce6;
+    border: 1px solid rgba(211, 165, 177, .45);
+    padding: 9px 19px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.header nav a:hover, .navbar a:hover {
+    background: #d4a3b3;
+    color: #211522;
+    box-shadow: 0 0 20px rgba(212,163,179,.35);
+    transform: translateY(-3px);
+}
+
+/* WELCOME HERO */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    width: 92%;
+    max-width: 1150px;
+    margin: 45px auto 25px;
+    padding: 105px 20px;
+    border-radius: 28px;
+    border: 1px solid rgba(222, 178, 189, .35);
+    background:
+        radial-gradient(circle at 75% 25%, rgba(221, 174, 193, .18), transparent 28%),
+        radial-gradient(circle at 15% 90%, rgba(129, 82, 121, .25), transparent 40%),
+        linear-gradient(135deg, #382337, #1b1424, #39243a);
+    box-shadow: 0 18px 55px rgba(0,0,0,.35);
+}
+
+.welcome::before {
+    content: "☾";
+    position: absolute;
+    top: 15px;
+    right: 8%;
+    font-size: 85px;
+    color: rgba(255, 224, 202, .55);
+    text-shadow: 0 0 30px #e8c3cf;
+}
+
+.welcome::after {
+    content: "✧     ·     ✦     ·     ✧";
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    color: #e5bdcb;
+    letter-spacing: 12px;
+    opacity: .65;
+}
+
+.welcome h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #f1d1dc;
+    margin-bottom: 18px;
+}
+
+.welcome p {
+    color: #e3cbd7;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* SEARCH */
+
+.search-section {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.search-section input {
+    width: 85%;
+    max-width: 570px;
+    padding: 16px 24px;
+    border-radius: 35px;
+    border: 1px solid #b987a1;
+    outline: none;
+    background: rgba(43, 29, 46, .85);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.2);
+}
+
+.search-section input::placeholder {
+    color: #c9a9bb;
+}
+
+.search-section input:focus {
+    border-color: #e5b9c8;
+    box-shadow: 0 0 18px rgba(225, 174, 194, .25);
+}
+
+/* CATEGORY FILTER */
+
+.category-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-filter button {
+    padding: 11px 21px;
+    border: 1px solid #b987a1;
+    border-radius: 30px;
+    background: #302035;
+    color: #f3dce7;
+    font-size: 13px;
+}
+
+.category-filter button:hover {
+    background: #d5a7b8;
+    color: #241626;
+    transform: translateY(-3px);
+}
+
+/* SHAYARI SECTION */
+
+.shayari-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.shayari-card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 25px;
+    border-radius: 22px;
+    text-align: center;
+    background:
+        linear-gradient(145deg, rgba(72, 43, 68, .85), rgba(28, 20, 36, .97));
+    border: 1px solid rgba(213, 164, 183, .35);
+    box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    transition: .35s;
+}
+
+.shayari-card::before {
+    content: "✧";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #e5b7c8;
+    opacity: .65;
+    font-size: 22px;
+}
+
+.shayari-card:hover {
+    transform: translateY(-7px);
+    border-color: #d9a9bd;
+    box-shadow: 0 18px 40px rgba(173, 111, 148, .18);
+}
+
+.shayari-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #e9bdcd;
+    margin-bottom: 22px;
+}
+
+.shayari-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 2.1;
+    color: #f5e5ed;
+    margin-bottom: 25px;
+}
+
+/* ACTION BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.actions button {
+    padding: 9px 15px;
+    border: 1px solid rgba(225, 179, 196, .5);
+    border-radius: 25px;
+    background: rgba(193, 135, 160, .15);
+    color: #f4dce7;
+    font-size: 12px;
+}
+
+.actions button:hover {
+    background: #d6a6b8;
+    color: #241626;
+    transform: translateY(-2px);
+}
+
+/* COMMENTS */
+
+.comment-box {
+    margin-top: 20px;
+}
+
+.comment-box input {
+    width: 70%;
+    padding: 11px 15px;
+    border-radius: 22px;
+    border: 1px solid #b987a1;
+    background: #1b1423;
+    color: white;
+    outline: none;
+}
+
+.comment-box input:focus {
+    border-color: #e6b7c9;
+}
+
+.comment-box button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 20px;
+    background: #d5a7b8;
+    color: #241626;
+}
+
+.comments {
+    color: #e8bdcf;
+    margin-top: 15px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    background: #100d18;
+    border-top: 1px solid rgba(213, 166, 173, .35);
+}
+
+footer h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #e7b9c6;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #c9a9bb;
+    font-size: 12px;
+    margin: 8px;
+}
+
+/* LOGIN / REGISTER COMPATIBILITY */
+
+.login-page, .dreamy-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #100d18, #382337, #1b1424);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 950px;
+    min-height: 550px;
+    display: flex;
+    overflow: hidden;
+    border: 1px solid #b987a1;
+    border-radius: 25px;
+    background: #211522;
+}
+
+.login-image {
+    width: 50%;
+    background: linear-gradient(rgba(15,5,25,.4), rgba(15,5,25,.8)), url("images/login.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.login-image h1 {
+    color: #f1cbd8;
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+}
+
+.login-image p {
+    color: white;
+    margin-top: 15px;
+}
+
+.login-form {
+    width: 50%;
+    padding: 50px 40px;
+    text-align: center;
+}
+
+.login-form h2, .login-card h2 {
+    font-family: 'Playfair Display', serif;
+    color: #e9bdcd;
+}
+
+.login-form form, .login-card form {
+    text-align: left;
+}
+
+.login-form label, .login-card label {
+    display: block;
+    color: #e9bdcd;
+    margin: 16px 0 8px;
+}
+
+.login-form input, .login-card input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #98718c;
+    background: #17111f;
+    color: white;
+}
+
+.login-form button, .login-card button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #d8a9ba, #b987a1);
+    color: #241626;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 35px;
+    text-align: center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+}
+
+.login-card h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 48px;
+    color: #e9bdcd;
+}
+
+.login-card .description,
+.login-card .tagline,
+.register-text {
+    color: #e3cbd7;
+    margin: 15px 0;
+}
+
+.login-card a, .login-form a, .home-link, .back-home {
+    color: #e9bdcd;
+    text-decoration: none;
+}
+
+.dreamy-stars {
+    position: fixed;
+    top: 8%;
+    left: 8%;
+    color: #f8e5ff;
+    font-size: 28px;
+    letter-spacing: 15px;
+    pointer-events: none;
+}
+
+.moon-icon {
+    font-size: 45px;
+    color: #ffe8c8;
+}
+
+.bottom-decoration {
+    color: #e9bdcd;
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 650px) {
+    .header h1, .logo {
+        font-size: 48px;
+    }
+
+    .header nav, .navbar {
+        gap: 8px;
+    }
+
+    .header nav a, .navbar a {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .welcome {
+        padding: 75px 15px;
+    }
+
+    .welcome h2 {
+        font-size: 29px;
+    }
+
+    .shayari-container {
+        grid-template-columns: 1fr;
+    }
+
+    .shayari-card {
+        padding: 27px 17px;
+    }
+
+    .shayari-text {
+        font-size: 17px;
+    }
+
+    .comment-box input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .login-image, .login-form {
+        width: 100%;
+    }
+
+    .login-image {
+        min-height: 200px;
+    }
+
+    .login-form {
+        padding: 30px 22px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+    }
+}
+
+/* ONE SHAYARI PER CARD */
+.shayari-container { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:20px !important; }
+.shayari-container > * { min-width:0; }
+@media(max-width:900px){.shayari-container{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+@media(max-width:600px){.shayari-container{grid-template-columns:1fr !important;}}
